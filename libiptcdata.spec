@@ -8,7 +8,7 @@
 Summary:	IPTC tag library
 Name:		libiptcdata
 Version:	1.0.4
-Release:	18
+Release:	19
 License:	LGPLv2+
 Group:		System/Libraries
 Url:		https://sourceforge.net/projects/libiptcdata/
@@ -18,7 +18,7 @@ BuildRequires:	automake
 BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
-BuildRequires:	pkgconfig(python2)
+Obsoletes:	python-iptcdata < %{EVRD}
 
 %description
 libiptcdata is a library for parsing, editing, and saving IPTC data.
@@ -56,20 +56,12 @@ Provides:	%{name}-devel = %{version}-%{release}
 This package contains the libraries and include files
 that you can use to develop libiptcdata applications.
 
-%package -n python-iptcdata
-Summary:	IPTC tag library
-Group:		Development/Python
-
-%description -n python-iptcdata
-python-iptcdata is a library for parsing, editing, and saving IPTC data.
-
 %prep
 %setup -q
 
 %build
-export PYTHON=%__python2
 %configure \
-	--enable-python
+	--disable-python
 %make
 
 %install
@@ -91,7 +83,4 @@ export PYTHON=%__python2
 %{_libdir}/pkgconfig/*.pc
 %{_includedir}/libiptcdata
 %{_datadir}/gtk-doc/html/libiptcdata
-
-%files -n python-iptcdata
-%py2_platsitedir/iptcdata.*
 
