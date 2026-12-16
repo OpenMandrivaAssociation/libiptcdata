@@ -7,12 +7,12 @@
 
 Summary:	IPTC tag library
 Name:		libiptcdata
-Version:	1.0.4
-Release:	19
+Version:	1.0.5
+Release:	1
 License:	LGPLv2+
 Group:		System/Libraries
 Url:		https://sourceforge.net/projects/libiptcdata/
-Source0:	http://prdownloads.sourceforge.net/libiptcdata/%{name}-%{version}.tar.gz
+Source0:	https://github.com/ianw/libiptcdata/releases/download/release_1_0_5/%{name}-%{version}.tar.gz
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	libtool-base
