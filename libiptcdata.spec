@@ -4,6 +4,8 @@
 %define major	0
 %define libname	%mklibname iptcdata %major
 %define devname	%mklibname -d iptcdata
+# Current automake leaves AMDEP undefined when dependency tracking is disabled.
+%define _disable_rebuild_configure 1
 
 Summary:	IPTC tag library
 Name:		libiptcdata
@@ -13,10 +15,6 @@ License:	LGPLv2+
 Group:		System/Libraries
 Url:		https://sourceforge.net/projects/libiptcdata/
 Source0:	https://github.com/ianw/libiptcdata/releases/download/release_1_0_5/%{name}-%{version}.tar.gz
-BuildRequires:	autoconf
-BuildRequires:	automake
-BuildRequires:	libtool-base
-BuildRequires:	slibtool
 BuildRequires:	make
 Obsoletes:	python-iptcdata < %{EVRD}
 
