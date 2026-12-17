@@ -16,6 +16,8 @@ Group:		System/Libraries
 Url:		https://sourceforge.net/projects/libiptcdata/
 Source0:	https://github.com/ianw/libiptcdata/releases/download/release_1_0_5/%{name}-%{version}.tar.gz
 BuildRequires:	make
+# %configure copies config.guess from /usr/bin. Without it the update loop fails.
+BuildRequires:	gnu-config
 Obsoletes:	python-iptcdata < %{EVRD}
 
 %description
